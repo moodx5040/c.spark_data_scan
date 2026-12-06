@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="C.SPARK DATA SCAN — أداة لفحص البيانات الوصفية للصور محليًا داخل متصفحك.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="C.SPARK">
+  <meta property="og:title" content="C.SPARK | DATA SCAN">
+  <meta property="og:description" content="افحص ما تحتويه صورك من بيانات وصفية — محليًا وبخصوصية.">
+  <meta property="og:image" content="https://moodx5040.github.io/c.spark_data_scan/cspark-social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="C.SPARK | DATA SCAN">
+  <meta name="twitter:description" content="Local image metadata inspection.">
+  <meta name="twitter:image" content="https://moodx5040.github.io/c.spark_data_scan/cspark-social-preview.png">
+  <title>C.SPARK | DATA SCAN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="C.SPARK DATA SCAN"><span class="brand-mark">C<span>.</span></span><span class="brand-copy"><b>C.SPARK</b><small>DATA SCAN / TOOL 001</small></span></a>
+    <div class="top-actions"><span class="live-status"><i></i><span data-i18n="local">معالجة محلية</span></span><button id="langToggle" class="lang-btn" type="button">EN</button></div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-kicker"><span class="kicker-line"></span><span data-i18n="eyebrow">أدوات C.SPARK / تحليل الصور</span><span class="tool-version">BETA 1.1</span></div>
+      <div class="hero-grid"><div><h1><span data-i18n="hero1">الصورة تقول</span><br><em data-i18n="hero2">أكثر مما ترى.</em></h1><p data-i18n="intro">اكشف البيانات الوصفية المضمّنة في صورك. افحص معلومات الملف والكاميرا والتوقيت والموقع إذا كانت محفوظة.</p></div><div class="hero-stamp"><span>CS</span><small>DATA<br>INTELLIGENCE</small><b>001</b></div></div>
+      <div class="hero-foot"><span data-i18n="heroFoot">فحص محلي · بلا حساب · بلا رفع للصور</span><span class="mono">C.SPARK / LAB</span></div>
+    </section>
+
+    <section class="tool-section">
+      <div class="section-heading"><div><span class="step-no">01 / INPUT</span><h2 data-i18n="addImages">أضف الصور للفحص</h2></div><span class="section-hint" data-i18n="inputHint">اختر صورة أو مجموعة صور</span></div>
+      <div class="upload-card">
+        <label id="dropzone" class="dropzone" for="fileInput" tabindex="0">
+          <input id="fileInput" type="file" accept="*/*" multiple>
+          <span class="upload-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+          <strong data-i18n="dropTitle">اسحب الصور إلى هنا</strong>
+          <span class="drop-sub" data-i18n="dropSub">أو افتح مدير الملفات واختر الصور من أي مجلد</span>
+          <span class="choose-btn" data-i18n="browse">استعراض الملفات</span>
+          <small data-i18n="dropNote">المعرض · التنزيلات · المستندات · مدير الملفات</small>
+        </label>
+        <div class="supported-row"><span data-i18n="supported">الصيغ الشائعة</span><div class="format-tags"><b>JPG</b><b>PNG</b><b>WEBP</b><b>TIFF</b><b>HEIC*</b><b>RAW*</b></div></div>
+        <div class="privacy-strip"><span class="shield-icon">◈</span><div><b data-i18n="privacyTitle">ملفاتك تبقى على جهازك</b><small data-i18n="privacyText">تتم قراءة الملف داخل المتصفح. لا يتم رفع الصورة إلى خادم.</small></div><span class="local-chip" data-i18n="localOnly">LOCAL ONLY</span></div>
+      </div>
+      <div class="queue-panel"><div class="queue-head"><div><span class="step-no">02 / QUEUE</span><h3 data-i18n="queue">قائمة الفحص</h3></div><span id="fileCount" class="count">0</span></div><div id="fileList" class="file-list empty-state" data-i18n="emptyQueue">لم تتم إضافة صور بعد. اختر ملفات للبدء.</div><div class="queue-footer"><button id="clearAll" class="text-btn" type="button" disabled data-i18n="clearAll">إزالة الكل</button><button id="analyzeAll" class="primary-btn" type="button" disabled><span data-i18n="startScan">ابدأ الفحص</span><span>↗</span></button></div></div>
+    </section>
+
+    <section id="resultsSection" class="results-section hidden">
+      <div class="section-heading results-heading"><div><span class="step-no">03 / ANALYSIS</span><h2 data-i18n="results">نتائج التحليل</h2></div><div class="results-actions"><button id="exportJson" class="action-btn" type="button" disabled>JSON ↓</button><button id="exportTxt" class="action-btn" type="button" disabled>TXT ↓</button><button id="printReport" class="action-btn" type="button" disabled data-i18n="print">تصدير PDF</button></div></div>
+      <div class="result-layout"><aside id="resultFiles" class="result-file-list"></aside><article id="detailPanel" class="detail-panel"><div class="no-selection"><div class="empty-symbol">⌁</div><h3 data-i18n="selectFile">اختر صورة من القائمة</h3><p data-i18n="selectFileSub">ستظهر المعاينة والبيانات المكتشفة هنا.</p></div></article></div>
+    </section>
+
+    <section class="info-grid"><article class="info-card"><span class="step-no">NOTE / 01</span><h3 data-i18n="privacyCardTitle">خصوصية واضحة</h3><p data-i18n="privacyCardText">لا حسابات ولا قاعدة بيانات. تتم معالجة الصور المختارة محليًا داخل متصفحك. يتم تحميل مكتبة التحليل من شبكة توصيل محتوى عند فتح الأداة.</p></article><article class="info-card"><span class="step-no">NOTE / 02</span><h3 data-i18n="limitsTitle">اعرف حدود البيانات</h3><p data-i18n="limitsText">إذا لم تكن إحداثيات GPS موجودة داخل الملف، فلا يمكن للأداة استنتاج مكان التصوير. دعم HEIC وRAW يعتمد على بنية الملف وقد يكون جزئيًا.</p></article></section>
+  </main>
+  <footer><span>© 2026 C.SPARK</span><span data-i18n="footer">مختبر أدوات رقمية · قيد التطوير</span><span class="mono">DATA SCAN / 1.1 BETA</span></footer>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
