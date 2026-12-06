@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="C.SPARK DATA SCAN — محلل بيانات الصور محليًا داخل المتصفح">
+  <title>C.SPARK | DATA SCAN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="C.SPARK DATA SCAN">
+        <span class="brand-mark">C.</span><span class="brand-copy"><b>C.SPARK</b><small>DATA SCAN</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="privacy-pill"><i></i><span data-i18n="local">LOCAL PROCESSING</span></span>
+        <button id="langToggle" class="lang-btn" type="button">EN</button>
+        <a class="github-link" href="#about" data-i18n="about">عن الأداة</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="eyebrow">IMAGE METADATA ANALYZER</span></div>
+        <h1><span data-i18n="hero1">كل ما تخفيه</span><br><em data-i18n="hero2">الصورة.</em></h1>
+        <p data-i18n="intro">افحص البيانات الوصفية لصورك، واعرض التفاصيل التقنية والموقع الجغرافي إن كان محفوظًا داخل الملف.</p>
+      </section>
+
+      <section class="workspace">
+        <div class="upload-panel panel">
+          <div class="panel-heading">
+            <div><span class="section-index">01</span><h2 data-i18n="addImages">أضف الصور</h2></div>
+            <span class="muted mono">JPG / PNG / WEBP / TIFF / HEIC*</span>
+          </div>
+          <label id="dropzone" class="dropzone" for="fileInput" tabindex="0">
+            <input id="fileInput" type="file" accept="image/*,.heic,.heif,.tif,.tiff,.dng,.cr2,.nef,.arw" multiple>
+            <span class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+            <strong data-i18n="dropTitle">اسحب الصور إلى هنا</strong>
+            <span data-i18n="dropSub">أو اضغط لاختيار ملفات من جهازك</span>
+            <span class="choose-btn" data-i18n="browse">اختيار الصور</span>
+            <small data-i18n="dropNote">يمكنك اختيار عدة صور دفعة واحدة · لا يتم رفع الملفات</small>
+          </label>
+          <div class="url-entry">
+            <div class="url-label"><span class="section-index">+</span><label for="imageUrl" data-i18n="urlLabel">أو حلّل صورة من رابط مباشر</label></div>
+            <div class="url-row"><input id="imageUrl" type="url" placeholder="https://example.com/image.jpg" dir="ltr"><button id="loadUrl" type="button" class="secondary-btn" data-i18n="analyzeUrl">جلب الصورة</button></div>
+            <p class="url-warning" data-i18n="urlWarning">تنبيه: فتح رابط خارجي يكشف عنوان IP للجهة المستضيفة. وقد يمنع الموقع قراءة الملف بسبب إعدادات CORS.</p>
+          </div>
+          <div class="queue-head"><span data-i18n="queue">قائمة الملفات</span><span id="fileCount" class="count">0</span></div>
+          <div id="fileList" class="file-list empty-state" data-i18n="emptyQueue">لم تتم إضافة صور بعد.</div>
+          <div class="upload-footer"><button id="clearAll" class="text-btn" type="button" disabled data-i18n="clearAll">مسح الكل</button><button id="analyzeAll" class="primary-btn" type="button" disabled><span data-i18n="startScan">ابدأ التحليل</span><span>↗</span></button></div>
+        </div>
+
+        <aside class="side-notes">
+          <div class="note-card">
+            <span class="note-number">A / 01</span><h3 data-i18n="privateTitle">خصوصيتك أولًا</h3>
+            <p data-i18n="privateText">التحليل يتم داخل متصفحك. لا نرسل الصور إلى خادم ولا ننشئ حسابًا أو قاعدة بيانات.</p>
+            <div class="note-status"><span class="status-dot"></span><span data-i18n="privateStatus">لا يوجد رفع للملفات</span></div>
+          </div>
+          <div class="note-card muted-card">
+            <span class="note-number">A / 02</span><h3 data-i18n="formatsTitle">الصيغ والبيانات</h3>
+            <p data-i18n="formatsText">تختلف البيانات المتاحة حسب صيغة الصورة والجهاز والتطبيق الذي أنشأها أو عدّلها.</p>
+            <div class="format-tags"><span>EXIF</span><span>GPS</span><span>XMP</span><span>IPTC</span><span>ICC</span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="resultsSection" class="results-section hidden">
+        <div class="results-title">
+          <div><span class="section-index">02</span><h2 data-i18n="results">نتائج التحليل</h2><p data-i18n="resultsSub">اختر ملفًا لمعاينة تفاصيله.</p></div>
+          <div class="results-actions"><button id="exportJson" class="secondary-btn" type="button" disabled>JSON ↓</button><button id="exportTxt" class="secondary-btn" type="button" disabled>TXT ↓</button><button id="printReport" class="secondary-btn" type="button" disabled data-i18n="print">طباعة / PDF</button></div>
+        </div>
+        <div class="result-layout">
+          <div id="resultFiles" class="result-file-list"></div>
+          <div id="detailPanel" class="detail-panel">
+            <div class="no-selection"><div class="empty-symbol">⌁</div><h3 data-i18n="selectFile">اختر صورة من القائمة</h3><p data-i18n="selectFileSub">ستظهر معاينتها وبياناتها الوصفية هنا.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="about-section">
+        <div><span class="section-index">03</span><h2 data-i18n="aboutTitle">أداة واضحة. بلا ادعاءات.</h2></div>
+        <p data-i18n="aboutText">DATA SCAN يعرض البيانات التي يمكن قراءتها من الملف فقط. إذا لم تتضمن الصورة إحداثيات GPS فلن يمكن استنتاج موقع التصوير منها. وقد تُحذف البيانات الوصفية عند مشاركة الصور عبر بعض التطبيقات.</p>
+      </section>
+    </main>
+    <footer><span>© 2026 C.SPARK</span><span data-i18n="footer">صُممت للتحليل المحلي للصور</span><span class="mono">DATA SCAN / 1.0.0</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
